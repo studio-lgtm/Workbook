@@ -1,3 +1,22 @@
+// Motion values come from the design tokens in css/tokens.css.
+// Inline transitions use var() directly; timers read the token here.
+const motion = {
+    token(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    },
+    ms(name, fallback) {
+        const v = this.token(name);
+        if (!v) return fallback;
+        const n = parseFloat(v);
+        if (Number.isNaN(n)) return fallback;
+        return v.endsWith('ms') ? n : n * 1000;
+    },
+    pixelSteps() {
+        const steps = this.token('--pixel-steps').split(/\s+/).map(Number).filter(n => n > 0);
+        return steps.length ? steps : [6, 12, 24, 48, 96];
+    },
+};
+
 class App {
     constructor() {
         this.projects = [];
@@ -108,7 +127,7 @@ class App {
     runSlideshowPixelation(img) {
         const canvas = this.slideshowCanvas;
         const ctx = canvas.getContext('2d');
-        const steps = [6, 12, 24, 48, 96];
+        const steps = motion.pixelSteps();
 
         const run = () => {
             const containerRect = canvas.parentElement.getBoundingClientRect();
@@ -133,7 +152,7 @@ class App {
             let step = 0;
             const next = () => {
                 if (step >= steps.length) {
-                    canvas.style.transition = 'opacity 0.15s ease';
+                    canvas.style.transition = 'opacity var(--duration-fast) var(--ease-standard)';
                     canvas.style.opacity = '0';
                     return;
                 }
@@ -145,7 +164,7 @@ class App {
                 ctx.clearRect(0, 0, cw, ch);
                 ctx.drawImage(img, 0, 0, sw, sh);
                 ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, cw, ch);
-                setTimeout(next, 40);
+                setTimeout(next, motion.ms('--duration-pixel-step', 40));
             };
             next();
         };
@@ -179,7 +198,7 @@ class App {
     }
 
     runPixelation(img, containerEl) {
-        const steps = [6, 12, 24, 48, 96];
+        const steps = motion.pixelSteps();
         const canvas = document.createElement('canvas');
         canvas.style.cssText = 'position:absolute;image-rendering:pixelated;pointer-events:none;z-index:1;opacity:0;';
         containerEl.appendChild(canvas);
@@ -207,7 +226,7 @@ class App {
             let step = 0;
             const next = () => {
                 if (step >= steps.length) {
-                    canvas.style.transition = 'opacity 0.15s ease';
+                    canvas.style.transition = 'opacity var(--duration-fast) var(--ease-standard)';
                     canvas.style.opacity = '0';
                     canvas.addEventListener('transitionend', () => canvas.remove(), { once: true });
                     return;
@@ -219,7 +238,7 @@ class App {
                 ctx.clearRect(0, 0, cw, ch);
                 ctx.drawImage(img, 0, 0, sw, sh);
                 ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, cw, ch);
-                setTimeout(next, 40);
+                setTimeout(next, motion.ms('--duration-pixel-step', 40));
             };
             next();
         };
@@ -232,7 +251,7 @@ class App {
         video.pause();
 
         const doEffect = () => {
-            const steps = [6, 12, 24, 48, 96];
+            const steps = motion.pixelSteps();
             const canvas = document.createElement('canvas');
             canvas.style.cssText = 'position:absolute;image-rendering:pixelated;pointer-events:none;z-index:1;opacity:0;';
             containerEl.appendChild(canvas);
@@ -260,7 +279,7 @@ class App {
             const cw = canvas.width, ch = canvas.height;
             const next = () => {
                 if (step >= steps.length) {
-                    canvas.style.transition = 'opacity 0.15s ease';
+                    canvas.style.transition = 'opacity var(--duration-fast) var(--ease-standard)';
                     canvas.style.opacity = '0';
                     canvas.addEventListener('transitionend', () => {
                         canvas.remove();
@@ -274,7 +293,7 @@ class App {
                 ctx.clearRect(0, 0, cw, ch);
                 ctx.drawImage(video, 0, 0, sw, sh);
                 ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, cw, ch);
-                setTimeout(next, 40);
+                setTimeout(next, motion.ms('--duration-pixel-step', 40));
             };
             next();
         };
@@ -699,7 +718,7 @@ class App {
         const sourceView = document.querySelector('.view:not(.view--hidden):not(#view-project)');
         if (sourceView) {
             this.dimmedView = sourceView;
-            sourceView.style.transition = 'opacity 0.5s ease';
+            sourceView.style.transition = 'opacity var(--duration-dim) var(--ease-standard)';
             sourceView.style.opacity = '0.5';
             sourceView.style.pointerEvents = 'none';
         }
@@ -750,7 +769,7 @@ class App {
             // Restore dimmed source view
             if (this.dimmedView) {
                 const src = this.dimmedView;
-                src.style.transition = 'opacity 0.5s ease';
+                src.style.transition = 'opacity var(--duration-dim) var(--ease-standard)';
                 src.style.opacity = '1';
                 src.style.pointerEvents = '';
                 this.dimmedView = null;
@@ -760,7 +779,7 @@ class App {
             projectView.style.zIndex = 3;
             projectView.classList.add('view--hidden');
 
-            setTimeout(() => { projectView.style.zIndex = 1; }, 650);
+            setTimeout(() => { projectView.style.zIndex = 1; }, motion.ms('--duration-lock', 650));
         });
 
         document.getElementById('projectInfoToggle').addEventListener('click', () => {
@@ -797,7 +816,7 @@ class App {
 
         // On mobile the fixed 20% reveal can clip longer bio copy. Slide the views
         // down far enough to expose the full info content plus 60px of breathing room.
-        let revealTransform = 'translateY(20%)';
+        let revealTransform = 'translateY(var(--reveal-info))';
         if (window.matchMedia('(max-width: 768px)').matches) {
             const content = document.getElementById('info-panel-content');
             const padTop = parseFloat(getComputedStyle(panel).paddingTop) || 0;
@@ -806,16 +825,16 @@ class App {
         }
 
         this.slidDownViews.forEach(v => {
-            v.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
+            v.style.transition = 'transform var(--duration-slide) var(--ease-slide)';
             v.style.transform = revealTransform;
             v.style.pointerEvents = 'none';
         });
 
-        panel.style.transition = 'opacity 0.3s ease';
+        panel.style.transition = 'opacity var(--duration-base) var(--ease-standard)';
         panel.style.opacity = '1';
         panel.style.pointerEvents = 'auto';
 
-        setTimeout(() => { this.infoTransitioning = false; }, 650);
+        setTimeout(() => { this.infoTransitioning = false; }, motion.ms('--duration-lock', 650));
     }
 
     closeInfo() {
@@ -825,18 +844,18 @@ class App {
         document.querySelectorAll('.info-link').forEach(el => el.classList.remove('nav-active'));
 
         this.slidDownViews.forEach(v => {
-            v.style.transition = 'transform 0.6s cubic-bezier(0.65, 0, 0.35, 1)';
+            v.style.transition = 'transform var(--duration-slide) var(--ease-slide)';
             v.style.transform = '';
             v.style.pointerEvents = '';
         });
         this.slidDownViews = [];
 
         const panel = document.getElementById('info-panel');
-        panel.style.transition = 'opacity 0.3s ease';
+        panel.style.transition = 'opacity var(--duration-base) var(--ease-standard)';
         panel.style.opacity = '0';
         panel.style.pointerEvents = 'none';
 
-        setTimeout(() => { this.infoTransitioning = false; }, 650);
+        setTimeout(() => { this.infoTransitioning = false; }, motion.ms('--duration-lock', 650));
     }
 }
 
