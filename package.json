@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Portfolio website for Nate J Minnick",
   "scripts": {
+    "tokens": "node scripts/build-tokens.js",
     "optimize": "node scripts/optimize-media.js",
     "build": "npm run optimize"
   },

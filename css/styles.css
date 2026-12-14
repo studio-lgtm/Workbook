@@ -7,6 +7,9 @@
     font-display: swap;
 }
 
+/* Design tokens live in css/tokens.css (generated from design-system/tokens.json).
+   Change values there, not here: see scripts/build-tokens.js. */
+
 /* Reset */
 * {
     margin: 0;
@@ -14,20 +17,14 @@
     box-sizing: border-box;
 }
 
-:root {
-    --margin: 12px;
-    --gap: 24px;
-    --header-height: 44px;
-}
-
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Times New Roman", Times, serif;
-    background: #fff;
-    color: #000;
+    font-family: var(--font-serif);
+    background: var(--surface);
+    color: var(--ink);
     font-size: 13px;
     line-height: 16px;
     -webkit-font-smoothing: antialiased;
@@ -41,7 +38,7 @@ a {
 }
 
 a:hover {
-    opacity: 0.5;
+    opacity: var(--opacity-hover);
 }
 
 
@@ -51,7 +48,7 @@ a:hover {
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: #fff;
+    background: var(--surface);
     overflow: hidden;
 }
 
@@ -65,7 +62,7 @@ a:hover {
 .gallery-main,
 .list-main,
 .project-scroll {
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
 }
 
 .view--hidden .home-main,
@@ -73,7 +70,7 @@ a:hover {
 .view--hidden .list-main,
 .view--hidden .project-scroll {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--rise-view));
 }
 
 
@@ -98,7 +95,7 @@ a:hover {
     font-size: 13px;
     line-height: 16px;
     mix-blend-mode: difference;
-    color: white;
+    color: var(--ink-on-media);
 }
 
 .nav-sep {
@@ -117,11 +114,11 @@ a:hover {
 }
 
 .toggle-sep {
-    opacity: 0.5;
+    opacity: var(--opacity-muted);
 }
 
 .toggle-sep:hover {
-    opacity: 0.5;
+    opacity: var(--opacity-muted);
 }
 
 #closeProject {
@@ -134,7 +131,7 @@ a:hover {
     font-weight: 400;
     line-height: 16px;
     mix-blend-mode: difference;
-    color: white;
+    color: var(--ink-on-media);
     max-width: 37%;
     text-transform: none;
 }
@@ -151,7 +148,7 @@ a:hover {
     font-weight: 400;
     line-height: 16px;
     mix-blend-mode: difference;
-    color: white;
+    color: var(--ink-on-media);
 }
 
 
@@ -161,13 +158,13 @@ a:hover {
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: repeat(24, 1fr);
-    column-gap: 12px;
-    padding: 0 12px;
+    grid-template-columns: repeat(var(--grid-columns), 1fr);
+    column-gap: var(--margin);
+    padding: 0 var(--margin);
     overflow: hidden;
     cursor: pointer;
     align-items: center;
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .home-slideshow {
@@ -182,12 +179,12 @@ a:hover {
 .home-slideshow img,
 .home-slideshow video {
     max-width: 100%;
-    max-height: 50vh;
+    max-height: var(--media-max-height);
     width: auto;
     height: auto;
     object-fit: contain;
     display: none;
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .home-slideshow img.active,
@@ -202,14 +199,14 @@ a:hover {
     position: absolute;
     inset: 0;
     overflow-y: auto;
-    padding: 56px var(--margin) var(--margin);
+    padding: var(--gallery-top) var(--margin) var(--margin);
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(var(--gallery-columns), 1fr);
     column-gap: var(--gap);
-    row-gap: calc(var(--gap) * 3.75);
+    row-gap: var(--gallery-row-gap);
     align-items: start;
 }
 
@@ -221,8 +218,8 @@ a:hover {
 
 .gallery-img-wrap {
     overflow: hidden;
-    background: #f5f5f5;
-    aspect-ratio: 4 / 5;
+    background: var(--placeholder);
+    aspect-ratio: var(--thumb-ratio);
 }
 
 .gallery-img-wrap img {
@@ -233,12 +230,12 @@ a:hover {
 }
 
 .gallery-item-label {
-    padding-top: 6px;
+    padding-top: var(--label-gap);
     font-size: 13px;
     font-weight: 400;
     opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: translateY(var(--rise-label));
+    transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -253,8 +250,8 @@ a:hover {
     font-size: 13px;
     font-weight: 400;
     opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: translateY(var(--rise-label));
+    transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
     line-height: 16px;
 }
 
@@ -264,7 +261,7 @@ a:hover {
 }
 
 .gallery-item:hover .gallery-item-confidential {
-    opacity: 0.5;
+    opacity: var(--opacity-muted);
     transform: translateY(0);
 }
 
@@ -279,7 +276,7 @@ a:hover {
     position: absolute;
     inset: 0;
     overflow-y: auto;
-    padding: 96px var(--margin) var(--margin);
+    padding: var(--list-top) var(--margin) var(--margin);
 }
 
 .list-index {
@@ -301,7 +298,7 @@ a:hover {
 }
 
 .list-item[data-index]:hover {
-    opacity: 0.5;
+    opacity: var(--opacity-hover);
 }
 
 .list-item--static {
@@ -318,15 +315,15 @@ a:hover {
 
 /* ID selector beats .view { background: #fff } */
 #view-project {
-    background-color: #ffffff;
-    transform: translateY(100%);
-    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    background-color: var(--surface);
+    transform: translateY(var(--lightbox-offset));
+    transition: transform var(--duration-slide) var(--ease-slide);
 }
 
 /* Slide in when active — override generic view--hidden opacity */
 #view-project.view--hidden {
     opacity: 1;
-    transform: translateY(100%);
+    transform: translateY(var(--lightbox-offset));
 }
 
 /* Prevent inner content from running its own fade during slide */
@@ -365,7 +362,7 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 56px var(--margin) 40px;
+    padding: var(--gallery-top) var(--margin) var(--slide-bottom);
 }
 
 .project-slide {
@@ -374,7 +371,7 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 56px var(--margin) 40px;
+    padding: var(--gallery-top) var(--margin) var(--slide-bottom);
     opacity: 0;
     pointer-events: none;
 }
@@ -387,7 +384,7 @@ a:hover {
 .project-slide img,
 .project-slide video {
     max-width: 77%;
-    max-height: 57.5vh;
+    max-height: var(--slide-max-height);
     width: auto;
     height: auto;
     object-fit: contain;
@@ -395,7 +392,7 @@ a:hover {
 
 .project-slide-pair {
     display: flex;
-    gap: 15px;
+    gap: var(--slide-pair-gap);
     max-width: 100%;
     max-height: 100%;
     align-items: center;
@@ -415,7 +412,7 @@ a:hover {
     left: var(--margin);
     font-size: 13px;
     line-height: 16px;
-    color: white;
+    color: var(--ink-on-media);
     mix-blend-mode: difference;
 }
 
@@ -441,11 +438,11 @@ a:hover {
     font-family: inherit;
     font-size: 13px;
     line-height: 16px;
-    color: white;
+    color: var(--ink-on-media);
     mix-blend-mode: difference;
     cursor: pointer;
     padding: 0;
-    opacity: 0.5;
+    opacity: var(--opacity-muted);
 }
 
 /* Collapsed state */
@@ -464,18 +461,18 @@ a:hover {
 
 .project-nav-mobile.open .project-mobile-desc {
     display: inline;
-    animation: infoReveal 0.15s ease forwards;
+    animation: infoReveal var(--duration-fast) var(--ease-standard) forwards;
 }
 
 .project-nav-mobile.open .project-info-close {
     display: block;
-    margin-top: 6px;
+    margin-top: var(--label-gap);
 }
 
 @keyframes infoReveal {
     from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(var(--rise-details));
     }
     to {
         opacity: 1;
@@ -490,7 +487,7 @@ a:hover {
     position: fixed;
     inset: 0;
     z-index: 0;
-    background: #fff;
+    background: var(--surface);
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
@@ -509,7 +506,7 @@ a:hover {
 }
 
 #info-panel-content p {
-    margin-bottom: 20px;
+    margin-bottom: var(--paragraph-gap);
 }
 
 
@@ -520,7 +517,7 @@ a:hover {
     top: 0;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--surface);
     z-index: 10;
 }
 
@@ -543,7 +540,7 @@ a:hover {
 }
 
 .about-text p {
-    margin-bottom: 20px;
+    margin-bottom: var(--paragraph-gap);
 }
 
 .about-text a {
@@ -556,7 +553,9 @@ a:hover {
 }
 
 
-/* === RESPONSIVE === */
+/* === RESPONSIVE ===
+   CSS can't use custom properties in media queries: these match
+   --breakpoint-tablet (1024px) and --breakpoint-mobile (768px). */
 
 @media screen and (max-width: 1024px) {
     .gallery-grid {
@@ -633,6 +632,6 @@ a:hover {
     .project-info-toggle,
     .project-info-close {
         mix-blend-mode: normal;
-        color: #000;
+        color: var(--ink);
     }
 }
